@@ -53,6 +53,11 @@ export default defineConfig({
     'process.env': '{}',
   },
   optimizeDeps: {
-    include: ['axios', 'whatwg-fetch']
+    include: ['axios', 'whatwg-fetch'],
+    esbuildOptions: {
+      loader: {
+        '.js': 'jsx',
+      },
+    },
   },
 })
