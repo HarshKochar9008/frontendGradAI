@@ -1,7 +1,18 @@
 import axios from 'axios';
 
 // Set the base URL for API calls
-axios.defaults.baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const getBaseURL = () => {
+  // Check if we're in production
+  if (import.meta.env.PROD) {
+    // In production, use the environment variable or default to a production API URL
+    return import.meta.env.VITE_API_URL || 'https://gradai.onrender.com';
+  } else {
+    // In development, use localhost
+    return import.meta.env.VITE_API_URL || 'http://localhost:5000';
+  }
+};
+
+axios.defaults.baseURL = getBaseURL();
 
 // Set default headers
 axios.defaults.headers.common['Content-Type'] = 'application/json';

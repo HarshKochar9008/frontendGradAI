@@ -37,6 +37,10 @@ export default defineConfig({
       },
     },
     target: 'es2020',
+    // Add polyfills for older browsers
+    commonjsOptions: {
+      transformMixedEsModules: true
+    }
   },
   resolve: {
     alias: {
