@@ -36,13 +36,19 @@ export default defineConfig({
         },
       },
     },
+    target: 'es2020',
   },
   resolve: {
     alias: {
       '@': '/src',
+      'socket.io-client': 'socket.io-client/dist/socket.io.js',
     },
   },
   define: {
     global: 'globalThis',
+    'process.env': '{}',
+  },
+  optimizeDeps: {
+    include: ['axios', 'whatwg-fetch']
   },
 })
